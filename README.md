@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Accessible Form Examples (React Hook Form)
 
-## Getting Started
+Runnable examples for the article **"Accessible Form in React with React Hook Form"**. They demonstrate form status announcements, error summaries, and screen reader–friendly validation using React Hook Form, Zod, and ARIA live regions.
 
-First, run the development server:
+The full article is in this repo: [article.md](./article.md). It covers why form submission status accessibility matters, ARIA live regions, and when to use each pattern.
+
+## Run the examples
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). Use the dropdown on the page to switch between examples.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What’s inside
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Example | What it demonstrates |
+|--------|------------------------|
+| **Basic form** | Minimal accessible setup: labels, `aria-invalid`, `aria-describedby`, inline error messages with `role="alert"`. No global status or error summary. |
+| **Pattern 1: Global status** | A single ARIA live region (`FormStatus`) that announces validation failures, loading, and success. Screen readers hear e.g. “Form submission failed. 2 fields have errors.” |
+| **Pattern 2: Error summary** | A visible error summary at the top of the form with links that jump focus to each invalid field. Focus moves to the summary when it appears. |
+| **Both patterns** | Global status announcements and the error summary together: immediate spoken feedback plus a list of errors with jump links. |
+| **Complete contact form** | Full contact form with all five fields, `FormStatus`, server-style error handling (via “Simulate server error” checkbox), loading state, and `reset()` on success. |
 
-## Learn More
+## Testing with a screen reader
 
-To learn more about Next.js, take a look at the following resources:
+1. **Turn on a screen reader**
+   - **Windows:** [NVDA](https://www.nvaccess.org/) (free) or Narrator.
+   - **macOS:** VoiceOver (`Cmd + F5` or via System Settings).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Try invalid submission**
+   - Pick an example from the dropdown, leave fields empty or invalid, and submit.
+   - You should hear validation feedback: either a global message (“Form submission failed. N fields have errors…”), and/or the error summary (with “There are N errors…” and links). For “Error summary” and “Both patterns,” focus should move to the error summary.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Try valid submission**
+   - Fill required fields correctly and submit.
+   - You should hear a loading message (“Submitting…”) and then a success message.
 
-## Deploy on Vercel
+4. **Jump links (Error summary / Both patterns)**
+   - After submitting with errors, use the links in the error summary to move focus to each field and fix it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js** (App Router)
+- **React** 19
+- **react-hook-form** – form state and validation
+- **zod** + **@hookform/resolvers** – schema validation
+- **Tailwind CSS** – styling
+
+## License
+
+MIT
